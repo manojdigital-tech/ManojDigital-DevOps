@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: mongodb
-          image: shashankmhalalli/k8s-mongo-demo:v1
+          image: 351818463816.dkr.ecr.ap-southeast-2.amazonaws.com/repo1:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 27017

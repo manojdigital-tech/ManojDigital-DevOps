@@ -2,7 +2,7 @@
 FROM mongo:6.0
 
 # Optional: add labels for clarity
-LABEL maintainer="shashankmhalalli"
+LABEL maintainer="manojkumar"
 LABEL description="Custom MongoDB image for Kubernetes demo"
 
 # You can also add init scripts if needed
