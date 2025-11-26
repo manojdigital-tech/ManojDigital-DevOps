@@ -1,0 +1,76 @@
+# Node.js + MongoDB Kubernetes Demo
+
+A full-stack demo application deployed on Kubernetes using **Node.js frontend** and **MongoDB backend**.  
+This project demonstrates containerization, secure configuration management, persistent storage, service exposure, and monitoring readiness.
+
+---
+
+## 🚀 Features
+- **Dockerized Applications**: Node.js app and MongoDB images pushed to Docker Hub (`shashankmhalalli` namespace).
+- **Secure Config Management**: Kubernetes Secrets for credentials, ConfigMaps for non-sensitive configs.
+- **Persistent Storage**: MongoDB data retained across pod restarts using PVC.
+- **Scalable Deployments**: Node.js frontend deployed via Deployment, MongoDB via StatefulSet.
+- **Service Exposure**: Internal ClusterIP for MongoDB, external NodePort for Node.js.
+- **Monitoring Ready**: Prometheus annotations for observability.
+
+---
+
+## 📂 Project Structure
+node-app/ 
+├── Dockerfile 
+├── package.json 
+├── server.js 
+mongo/ 
+├── Dockerfile 
+k8s/ 
+├── namespace.yaml 
+├── secret.yaml 
+├── configmap.yaml 
+├── mongodb-statefulset.yaml 
+├── mongodb-service.yaml 
+├── node-deployment.yaml 
+├── node-service.yaml
+
+
+---
+
+## 🛠️ Setup Instructions
+
+### 1. Build & Push Docker Images
+```bash
+# Node.js app
+docker build -t shashankmhalalli/k8s-node-mongo-demo:v1 ./node-app
+docker push shashankmhalalli/k8s-node-mongo-demo:v1
+
+# MongoDB image
+docker build -t shashankmhalalli/k8s-mongo-demo:v1 ./mongo
+docker push shashankmhalalli/k8s-mongo-demo:v1
+
+
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/secret.yaml
+kubectl apply -f k8s/configmap.yaml
+kubectl apply -f k8s/mongodb-service.yaml
+kubectl apply -f k8s/mongodb-statefulset.yaml
+kubectl apply -f k8s/node-deployment.yaml
+kubectl apply -f k8s/node-service.yaml
+
+
+curl http://localhost:30080/health
+
+Output : curl http://localhost:30080/health
+
+
+Data persistence 
+# Create item
+curl -X POST http://localhost:30080/items -H "Content-Type: application/json" -d "{\"name\":\"first item\"}"
+
+# List items
+curl http://localhost:30080/items
+
+# Delete MongoDB pod
+kubectl delete pod mongodb-0 -n demo
+
+# After restart, list items again
+curl http://localhost:30080/items
+
